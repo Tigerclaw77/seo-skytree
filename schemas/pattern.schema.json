@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seoskytree.local/schemas/pattern.schema.json",
+  "title": "SEO Skytree Pattern",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "description",
+    "category",
+    "observable_definition",
+    "detection_algorithm",
+    "confidence",
+    "lifecycle_state",
+    "validation",
+    "supporting_observations",
+    "supporting_evidence",
+    "supporting_websites",
+    "industries",
+    "frequency",
+    "stability",
+    "first_observed",
+    "last_observed",
+    "trend",
+    "relationships"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Architecture",
+        "Navigation",
+        "Internal Linking",
+        "Schema",
+        "Entity Structure",
+        "Information Architecture",
+        "Commercial Intent",
+        "Content Structure",
+        "Programmatic SEO",
+        "Trust",
+        "AI Readability",
+        "Conversion Architecture",
+        "Technical SEO",
+        "General"
+      ]
+    },
+    "observable_definition": {
+      "type": "string"
+    },
+    "detection_algorithm": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "lifecycle_state": {
+      "type": "string",
+      "enum": [
+        "Observed",
+        "Repeated",
+        "Candidate",
+        "Strong",
+        "Established",
+        "Deprecated",
+        "Rejected"
+      ]
+    },
+    "lifecycle_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "observed",
+        "correlated",
+        "experimentally_validated",
+        "google_documented"
+      ],
+      "properties": {
+        "observed": {
+          "type": "string",
+          "enum": [
+            "not_observed",
+            "observed",
+            "repeated"
+          ]
+        },
+        "correlated": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "correlated"
+          ]
+        },
+        "experimentally_validated": {
+          "type": "string",
+          "enum": [
+            "not_tested",
+            "experiment_proposed",
+            "experiment_running",
+            "experimentally_validated",
+            "experimentally_weakened"
+          ]
+        },
+        "google_documented": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "not_documented",
+            "google_documented"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "supporting_observations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "supporting_websites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "industry": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "industries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "industry_stats": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "frequency": {
+      "type": "object",
+      "required": [
+        "class",
+        "prevalence",
+        "count",
+        "sample_size"
+      ],
+      "properties": {
+        "class": {
+          "type": "string",
+          "enum": [
+            "nearly_universal",
+            "widespread",
+            "common",
+            "optional",
+            "rare"
+          ]
+        },
+        "prevalence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sample_size": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stability": {
+      "type": "string"
+    },
+    "first_observed": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_observed": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trend": {
+      "type": "string"
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "relationship_type",
+          "target_feature_key"
+        ],
+        "properties": {
+          "relationship_type": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "requires",
+              "strengthens",
+              "conflicts_with",
+              "replaces",
+              "precedes",
+              "follows",
+              "co_occurs_with"
+            ]
+          },
+          "target_feature_key": {
+            "type": "string"
+          },
+          "industry": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "support": {
+            "type": "integer"
+          },
+          "interpretation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "source_dataset": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "feature_key": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

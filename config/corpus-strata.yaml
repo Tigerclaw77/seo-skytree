@@ -1,0 +1,88 @@
+version: 0.1
+name: SEO Skytree balanced corpus strata
+description: >
+  Initial target quotas for a balanced research corpus. These quotas are used
+  to prevent one industry from dominating universal pattern claims.
+
+sampling:
+  pilot_domains_per_stratum: 40
+  mature_domains_per_stratum: 100
+  comparison_domains_per_stratum_min: 25
+  comparison_domains_per_stratum_target: 50
+  max_pages_per_domain_pilot: 50
+  max_pages_per_domain_deep: 500
+  default_domain_weight: 1.0
+
+strata:
+  - id: saas
+    label: SaaS
+    pilot_target: 40
+    mature_target: 100
+    notes: Include PLG, sales-led, vertical SaaS, horizontal SaaS, and developer tools.
+  - id: healthcare
+    label: Healthcare
+    pilot_target: 40
+    mature_target: 100
+    notes: Separate provider, clinic, condition, hospital, and health information sites.
+  - id: legal
+    label: Legal
+    pilot_target: 40
+    mature_target: 100
+    notes: Balance national firms, local firms, practice-area sites, and legal directories.
+  - id: home_services
+    label: Home services
+    pilot_target: 40
+    mature_target: 100
+    notes: Include HVAC, plumbing, roofing, pest, remodeling, cleaning, and landscaping.
+  - id: local_businesses
+    label: Local businesses
+    pilot_target: 40
+    mature_target: 100
+    notes: Include restaurants, clinics, retail, service businesses, venues, and multi-location brands.
+  - id: ecommerce
+    label: E-commerce
+    pilot_target: 40
+    mature_target: 100
+    notes: Balance DTC, marketplaces, niche stores, category leaders, and product-led content sites.
+  - id: publishers
+    label: Publishers
+    pilot_target: 40
+    mature_target: 100
+    notes: Include editorial, news, reviews, evergreen guides, and niche media.
+  - id: directories
+    label: Directories
+    pilot_target: 40
+    mature_target: 100
+    notes: Include local, B2B, professional, software, job, and resource directories.
+  - id: b2b_services
+    label: B2B services
+    pilot_target: 40
+    mature_target: 100
+    notes: Include agencies, consultants, managed services, engineering, compliance, and logistics.
+  - id: financial
+    label: Financial
+    pilot_target: 40
+    mature_target: 100
+    notes: Include banking, fintech, insurance, investing, tax, lending, and comparison sites.
+  - id: education
+    label: Education
+    pilot_target: 40
+    mature_target: 100
+    notes: Include universities, bootcamps, course providers, public resources, and certification bodies.
+  - id: government
+    label: Government
+    pilot_target: 40
+    mature_target: 100
+    notes: Use primarily for structure, taxonomy, accessibility, and public-information architecture benchmarks.
+  - id: niche_sites
+    label: High-performing niche sites
+    pilot_target: 40
+    mature_target: 100
+    notes: Include specialized sites that perform strongly in narrow topical spaces.
+
+balancing_rules:
+  - No parent company or network should exceed 5 percent of a stratum without explicit review.
+  - No CMS, template family, or franchise network should be allowed to define a universal pattern by itself.
+  - Large sites should be page-sampled by section and template.
+  - Government and education observations should be labeled when used as structural rather than commercial success evidence.
+  - Page-level analyses must include domain-level weights.

@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment, secrets, credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cert
+*.cookies
+*cookies*
+secrets/
+.local/
+
+# SQLite and local databases
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+
+# Observatory/generated data
+data/
+!data/.gitkeep
+
+# Generated reports and exports
+reports/
+!reports/.gitkeep
+
+# Logs, checkpoints, local run output
+*.log
+*.out
+*.err
+*.tmp
+tmp/
+temp/
+.cache/
+
+# Playwright / browser artifacts
+node_modules/
+.playwright/
+playwright-report/
+test-results/
+ms-playwright/
+.browser-cache/
+
+# Local editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local agent/runtime metadata
+.agents/
+
+# External sibling project; keep as separate repo or submodule
+FirstVault/

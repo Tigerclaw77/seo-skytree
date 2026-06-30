@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seoskytree.local/schemas/scoring-run.schema.json",
+  "title": "SEO Skytree Scoring Run",
+  "type": "object",
+  "required": [
+    "scoring_run_id",
+    "target_site",
+    "scored_at",
+    "scorer_version",
+    "pattern_library_version",
+    "scores",
+    "missing_patterns",
+    "present_anti_patterns"
+  ],
+  "properties": {
+    "scoring_run_id": {
+      "type": "string"
+    },
+    "target_site": {
+      "type": "object",
+      "required": [
+        "site_id",
+        "canonical_domain"
+      ],
+      "properties": {
+        "site_id": {
+          "type": "string"
+        },
+        "canonical_domain": {
+          "type": "string"
+        },
+        "industry_stratum": {
+          "type": "string"
+        },
+        "business_model": {
+          "type": "string"
+        }
+      }
+    },
+    "scored_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scorer_version": {
+      "type": "string"
+    },
+    "pattern_library_version": {
+      "type": "string"
+    },
+    "crawl_id": {
+      "type": "string"
+    },
+    "benchmark_cohort": {
+      "type": "string"
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "pattern_coverage_percent",
+        "architecture_score",
+        "trust_score",
+        "authority_score",
+        "internal_linking_score",
+        "programmatic_seo_score",
+        "ai_visibility_score",
+        "conversion_score",
+        "technical_score",
+        "overall_pattern_match"
+      ],
+      "properties": {
+        "pattern_coverage_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "architecture_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "trust_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "authority_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "internal_linking_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "programmatic_seo_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ai_visibility_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conversion_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "technical_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "overall_pattern_match": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "lower_bound": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "upper_bound": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "missing_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern_id",
+          "priority",
+          "confidence"
+        ],
+        "properties": {
+          "pattern_id": {
+            "type": "string"
+          },
+          "library": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "estimated_impact": {
+            "type": "string"
+          },
+          "implementation_effort": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "present_anti_patterns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "anti_pattern_id",
+          "severity",
+          "confidence"
+        ],
+        "properties": {
+          "anti_pattern_id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "recommended_alternative": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "highest_roi_improvements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "quick_wins": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "long_term_improvements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

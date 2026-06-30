@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seoskytree.local/schemas/site-observation.schema.json",
+  "title": "SEO Skytree Site Observation",
+  "type": "object",
+  "required": [
+    "site_id",
+    "crawl_id",
+    "observed_at",
+    "canonical_domain",
+    "industry_stratum",
+    "features"
+  ],
+  "properties": {
+    "site_id": {
+      "type": "string"
+    },
+    "crawl_id": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "canonical_domain": {
+      "type": "string"
+    },
+    "root_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "industry_stratum": {
+      "type": "string"
+    },
+    "corpus_role": {
+      "type": "string",
+      "enum": [
+        "success",
+        "comparison",
+        "structural_benchmark",
+        "anti_pattern_case"
+      ]
+    },
+    "success_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_type",
+          "source",
+          "confidence"
+        ],
+        "properties": {
+          "evidence_type": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "metric_name": {
+            "type": "string"
+          },
+          "metric_value": {},
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "crawl_summary": {
+      "type": "object",
+      "properties": {
+        "pages_requested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pages_crawled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "robots_result": {
+          "type": "string"
+        },
+        "crawl_status": {
+          "type": "string"
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "architecture": {
+          "type": "object"
+        },
+        "content": {
+          "type": "object"
+        },
+        "technical": {
+          "type": "object"
+        },
+        "trust": {
+          "type": "object"
+        },
+        "authority": {
+          "type": "object"
+        },
+        "ux_conversion": {
+          "type": "object"
+        },
+        "ai_readiness": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "feature_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_type",
+          "entity_id",
+          "feature_key",
+          "feature_value",
+          "extractor_name",
+          "extractor_version",
+          "confidence"
+        ],
+        "properties": {
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "site",
+              "section",
+              "page",
+              "element"
+            ]
+          },
+          "entity_id": {
+            "type": "string"
+          },
+          "feature_key": {
+            "type": "string"
+          },
+          "feature_value": {},
+          "feature_value_type": {
+            "type": "string"
+          },
+          "extractor_name": {
+            "type": "string"
+          },
+          "extractor_version": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "failure_mode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
